@@ -1,0 +1,27 @@
+﻿using System.Data;
+using System.Data.SQLite;
+using System.Diagnostics.CodeAnalysis;
+using Dapper;
+using OutboxService.Database;
+
+namespace OutboxService.Tests.Utils
+{
+    [ExcludeFromCodeCoverage]
+    public class TestDatabase : IDbConnectionFactory
+    {
+        public IDbConnection GetConnection()
+        {
+            var sqlConnection = new SQLiteConnection("Data Source=:memory:");
+            sqlConnection.Open();
+            sqlConnection.Execute("attach ':memory:' as [Playground]");
+            SQLiteFunction.RegisterFunction(typeof(GetUtcDateFunction));
+            SQLiteFunction.RegisterFunction(typeof(SysUtcDateTimeFunction));
+            return sqlConnection;
+        }
+
+        public void Dispose()
+        {
+            //ignore
+        }
+    }
+}

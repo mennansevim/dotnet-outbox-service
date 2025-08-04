@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+        <ProjectGuid>899c1044-bfc3-4b07-aea7-76f92a716bcd</ProjectGuid>
+        <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+        <RootNamespace>OutboxService</RootNamespace>
+        <LangVersion>10</LangVersion>
+        <TargetFramework>net6.0</TargetFramework>
+    </PropertyGroup>
+    
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+      <CustomCommands>
+        <CustomCommands>
+          <Command>
+            <type>Build</type>
+          </Command>
+        </CustomCommands>
+      </CustomCommands>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Confluent.Kafka" Version="1.6.3" />
+        <PackageReference Include="Dapper" Version="2.0.35" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="5.0.0" />
+        <PackageReference Include="NewRelic.Agent.Api" Version="8.29.0" />
+        <PackageReference Include="RabbitMQ.Client" Version="6.0.0" />
+        <PackageReference Include="System.Data.SqlClient" Version="4.8.1" />
+        <PackageReference Include="NLog.Extensions.Logging" Version="1.4.0" />
+        <PackageReference Include="NLog.Targets.Graylog" Version="0.0.1" />
+        <PackageReference Include="Serilog.AspNetCore" Version="3.4.0" />
+        <PackageReference Include="Serilog.Enrichers.Environment" Version="2.1.3" />
+        <PackageReference Include="Serilog.Exceptions" Version="7.1.0" />
+        <PackageReference Include="Serilog.Expressions" Version="3.2.0" />
+        <PackageReference Include="Serilog.Sinks.Elasticsearch" Version="8.4.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="appsettings.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="certs\root.pem">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="certs" />
+    </ItemGroup>
+
+</Project>
